@@ -1,264 +1,184 @@
-# Projeto_MERN_SGTA
+# TaskFlow — Gerenciador de Tarefas MERN
 
-Sistema web de gerenciamento de tarefas desenvolvido com a stack MERN, utilizando autenticação de usuários com JWT e banco de dados MongoDB.
+Aplicação web de gerenciamento de tarefas desenvolvida com a stack MERN (MongoDB, Express, React e Node.js). O sistema permite que usuários autenticados organizem tarefas em dashboards, acompanhem o andamento do trabalho e visualizem suas atividades em diferentes formatos.
 
-O projeto permite que cada usuário crie, visualize, edite e exclua suas próprias tarefas de forma autenticada.
+## Sobre o projeto
 
----
+Projeto acadêmico desenvolvido para aplicar conceitos de desenvolvimento web, construção de APIs REST, autenticação, persistência de dados, componentização e conteinerização.
 
-## 📌 Sobre o projeto
+## Funcionalidades
 
-O **Gerenciador de Tarefas MERN** foi desenvolvido como projeto acadêmico para aplicação prática de conceitos de desenvolvimento web, APIs REST, autenticação, banco de dados e segurança.
+### Usuários e segurança
+- Cadastro e autenticação de usuários.
+- Login com token JWT.
+- Senhas armazenadas com hash usando bcrypt.
+- Rotas protegidas e dados associados ao usuário autenticado.
+- Validação de dados recebidos pela API.
 
-O sistema possui:
+### Dashboards e tarefas
+- Criação, listagem, edição e exclusão de tarefas.
+- Criação, edição e organização de dashboards, incluindo o dashboard Geral.
+- Alteração do status e reordenação de tarefas.
+- Priorização de tarefas: baixa, média, alta e urgente.
+- Definição e edição de datas de vencimento.
+- Filtros por status e prioridade e busca de tarefas.
+- Indicadores visuais de prioridade e tarefas vencidas.
 
-- Cadastro de usuários;
-- Login com autenticação;
-- Criação de tarefas;
-- Listagem de tarefas do usuário autenticado;
-- Edição de tarefas;
-- Exclusão de tarefas;
-- Organização das tarefas em dashboards;
-- Reordenação persistente das tarefas por arrastar e soltar;
-- Alteração do status da tarefa;
-- Proteção das rotas com JWT;
-- Senhas armazenadas utilizando hash com bcrypt;
-- Validação de dados;
-- Interface web desenvolvida com React.
+### Formas de visualização
+- **Tabela:** tarefas organizadas em linhas.
+- **Quadro Kanban:** tarefas distribuídas por status, com movimentação entre colunas por arrastar e soltar.
+- **Calendário:** organização das tarefas conforme suas datas de vencimento.
 
----
+O quadro Kanban oferece realce visual durante o arraste e layout adaptável a telas menores. A reordenação de tarefas fica desabilitada quando filtros ou busca estão ativos, evitando alterações acidentais na ordem.
 
-## 🚀 Tecnologias utilizadas
+## Tecnologias
 
-### Backend
+| Camada | Tecnologias |
+| --- | --- |
+| Frontend | React, Vite, React Router DOM, Axios, JavaScript e CSS |
+| Backend | Node.js, Express, Mongoose |
+| Banco de dados | MongoDB |
+| Autenticação | JWT e bcrypt |
+| Ambiente | Docker e Docker Compose |
+| Testes | Node.js Test Runner |
 
-- Node.js
-- Express
-- MongoDB
-- MongoDB Atlas
-- Mongoose
-- JWT (JSON Web Token)
-- bcrypt
-- CORS
-- dotenv
-- Nodemon
-
-### Frontend
-
-- React
-- Vite
-- React Router DOM
-- Axios
-- HTML
-- CSS
-- JavaScript
-
-### Ferramentas
-
-- Visual Studio Code
-- Git
-- GitHub
-- Thunder Client
-- MongoDB Atlas
-- Docker
-- Docker Compose
-
----
-
-## 📁 Estrutura do projeto
+## Estrutura principal
 
 ```text
 gerenciador_de_tarefas_mern/
-│
 ├── backend/
 │   ├── src/
 │   │   ├── config/
-│   │   │   └── database.js
 │   │   ├── controllers/
-│   │   │   ├── dashboardController.js
-│   │   │   ├── taskController.js
-│   │   │   └── userController.js
-│   │   ├── models/
-│   │   │   ├── Dashboard.js
-│   │   │   ├── Task.js
-│   │   │   └── User.js
-│   │   ├── routes/
-│   │   │   ├── authRoutes.js
-│   │   │   ├── dashboardRoutes.js
-│   │   │   └── taskRoutes.js
 │   │   ├── middlewares/
-│   │   │   └── authMiddleware.js
+│   │   ├── models/
+│   │   ├── routes/
 │   │   └── server.js
+│   ├── tests/
 │   ├── .env.example
-│   ├── .gitignore
-│   ├── Dockerfile
-│   ├── package.json
-│   └── package-lock.json
-│
+│   └── package.json
 ├── frontend/
-│   └── ...
-│
+│   ├── src/
+│   └── package.json
 ├── docker-compose.yml
 └── README.md
 ```
 
----
+## Requisitos
 
-## 🐳 Atividade prática: MongoDB com Docker
+- Git.
+- Docker Desktop com o mecanismo Docker em execução (recomendado).
+- Alternativamente, Node.js compatível com os projetos e uma instância MongoDB local ou MongoDB Atlas.
 
-O banco de dados MongoDB pode ser executado em um contêiner Docker, utilizando a imagem oficial `mongo:6`. O Docker Compose mantém o MongoDB acessível apenas pela rede interna do Compose e utiliza o volume nomeado `dados` para preservar os registros mesmo após a recriação do contêiner.
+## Executar com Docker Compose
 
-### Pré-requisitos
-
-- Docker Desktop instalado e com o mecanismo em execução;
-- Node.js e NPM instalados;
-- Visual Studio Code ou outro editor;
-- Arquivo de ambiente configurado.
-
-### 1. Configurar as variáveis de ambiente
-
-Na pasta `backend`, copie o arquivo de exemplo para criar seu arquivo local:
+1. Clone o repositório e entre na pasta:
 
 ```bash
-cp backend/.env.example backend/.env
+git clone https://github.com/neuandev/gerenciador_de_tarefas_mern.git
+cd gerenciador_de_tarefas_mern
 ```
 
-No Windows PowerShell, se preferir:
+2. Crie o arquivo de ambiente do backend a partir do exemplo:
 
+**PowerShell:**
 ```powershell
 Copy-Item backend/.env.example backend/.env
 ```
 
-Abra `backend/.env` e configure uma chave JWT própria com pelo menos 32 caracteres. Para executar a API diretamente no computador, mantenha a URI:
-
-```env
-PORT=3000
-MONGODB_URI=mongodb://localhost:27017/trabalho_final
-JWT_SECRET=sua_chave_secreta_com_mais_de_32_caracteres
+**Linux/macOS:**
+```bash
+cp backend/.env.example backend/.env
 ```
 
-Não envie o arquivo `.env` ao GitHub. Ele está listado no `.gitignore`.
+3. Abra `backend/.env` e configure um `JWT_SECRET` próprio, aleatório e forte, com pelo menos 32 caracteres. Não compartilhe esse valor nem envie o arquivo `.env` ao GitHub.
 
-### 1.1 Alternar entre MongoDB local e MongoDB Atlas
-
-O projeto mantém suporte aos dois ambientes sem remover a configuração do Atlas:
-
-- **API executada diretamente no computador:** use uma instância MongoDB instalada localmente ou uma URI do MongoDB Atlas no `backend/.env`. O MongoDB iniciado pelo Compose não publica a porta `27017` no computador; portanto, não fica acessível por `localhost:27017`.
-- **API executada diretamente no computador com MongoDB Atlas:** substitua o valor de `MONGODB_URI` pela string de conexão fornecida pelo MongoDB Atlas. Mantenha usuário e senha apenas no arquivo local `.env`, nunca no GitHub.
-- **API executada pelo Docker Compose:** o serviço `backend` recebe automaticamente `MONGODB_URI=mongodb://mongo:27017/trabalho_final`, pois dentro da rede Docker o banco é acessado pelo nome do serviço `mongo`.
-
-Assim, a URI definida no Compose só vale para o contêiner do back-end; ao executar `npm run dev` localmente, a aplicação utiliza a URI configurada no seu `backend/.env`.
-
-### 2. Iniciar o MongoDB com Docker Compose
-
-Na raiz do repositório, execute:
+4. Na raiz do projeto, construa e inicie os serviços:
 
 ```bash
-docker compose up -d mongo
+docker compose up -d --build
 ```
 
-Para iniciar os serviços do projeto (MongoDB, back-end e front-end) em conjunto, depois de configurar o arquivo `.env`, utilize:
-
-```bash
-docker compose up -d
-```
-
-Verifique os contêineres:
+5. Confira o estado dos contêineres:
 
 ```bash
 docker compose ps
 ```
 
-O serviço MongoDB utiliza:
+Por padrão, o Compose disponibiliza:
+- Frontend: http://localhost:5173
+- API: http://localhost:3000
+- MongoDB: acessível ao backend pela rede interna Docker em `mongodb://mongo:27017/trabalho_final`; a porta do banco não é publicada no host pelo Compose padrão.
 
-- Imagem: `mongo:6`;
-- Porta interna do contêiner: `27017` (não publicada no computador);
-- Volume persistente: `dados`;
-- Verificação de saúde para que o back-end aguarde o banco ficar pronto.
+Se a porta 5173 já estiver ocupada, ajuste a porta publicada do serviço frontend no `docker-compose.yml` local (por exemplo, `5174:80`) e acesse a porta escolhida. Não é necessário alterar a porta interna 80 do contêiner.
 
-Quando o back-end é executado dentro do Docker Compose, a URI é definida como `mongodb://mongo:27017/trabalho_final`, usando o nome do serviço na rede interna. Quando a API é executada diretamente no computador com `npm run dev`, configure no `.env` uma instância MongoDB local que esteja instalada e em execução ou uma URI do MongoDB Atlas.
-
-### 3. Conexão com Mongoose
-
-O projeto já utiliza Mongoose e dotenv como dependências. A conexão foi organizada em `backend/src/config/database.js`, e o servidor importa essa função antes de iniciar a API.
-
-Para executar a API diretamente no computador, abra um terminal na pasta `backend` e execute:
+Para acompanhar os logs:
 
 ```bash
-npm install
-npm run dev
+docker compose logs -f backend
 ```
 
-Aguarde as mensagens de conexão com o MongoDB e de inicialização do servidor.
-
-### 4. Encerrar o ambiente
-
-Para parar os serviços e remover os contêineres e a rede:
+Para parar os serviços:
 
 ```bash
 docker compose down
 ```
 
-O volume nomeado `dados` é preservado. Não utilize `docker compose down -v` se quiser manter os registros armazenados.
+O volume nomeado `dados` mantém os dados do MongoDB após a remoção dos contêineres. Evite `docker compose down -v` se quiser preservar o banco.
 
-Para iniciar novamente:
+## Executar sem Docker
 
-```bash
-docker compose up -d
+Configure `backend/.env` com uma URI de MongoDB acessível pelo computador. Para MongoDB local, por exemplo:
+
+```env
+PORT=3000
+MONGODB_URI=mongodb://localhost:27017/trabalho_final
+JWT_SECRET=sua_chave_aleatoria_com_pelo_menos_32_caracteres
 ```
 
-### Persistência dos dados
-
-Os dados do MongoDB ficam armazenados no volume Docker `dados`, montado em `/data/db` dentro do contêiner. Assim, reiniciar ou recriar o contêiner sem remover o volume não apaga os registros.
-
----
-
-## 🎨 Atividade prática: Design e Componentização Front-end com IA
-
-Foi adicionada uma página demonstrativa de gerenciamento de tarefas para a atividade de componentização em React. Ela pode ser acessada em:
-
-`http://localhost:5173/atividade-frontend`
-
-### Componentes desenvolvidos
-
-- `ActivityHeader.jsx`: cabeçalho da aplicação.
-- `ActivitySidebar.jsx`: navegação e filtros por status.
-- `TaskCard.jsx`: cartão reutilizável para cada tarefa.
-- `AtividadeFrontend.jsx`: página principal, estado React, filtros, busca e indicadores.
-- `AtividadeFrontend.css`: estilos responsivos da página.
-
-### Dados simulados e React
-
-A página utiliza um array local com seis tarefas, armazenado no estado com `useState`. A renderização dinâmica utiliza `.map()` e a propriedade `key={task.id}`. Os filtros, a busca e a conclusão das tarefas atualizam a interface sem depender do back-end.
-
-### Como executar
-
-No terminal:
+Instale as dependências e inicie o backend:
 
 ```bash
-cd frontend
-npm install
+cd backend
+npm ci
 npm run dev
 ```
 
-Acesse a rota `/atividade-frontend` no endereço indicado pelo Vite.
+Em outro terminal, instale as dependências e inicie o frontend:
 
-### Prompts preparados para a atividade
+```bash
+cd frontend
+npm ci
+npm run dev
+```
 
-Os textos abaixo são os prompts de referência preparados para documentar o processo conforme foi instruído nas aulas. Eles devem ser utilizados/adaptados nas ferramentas de prototipagem e geração visual e podem ser ajustados conforme o resultado real obtido pela dupla.
+Use o endereço local informado pelo Vite no terminal. Quando o frontend e o backend forem executados fora do Docker, confirme também se as configurações de API e CORS correspondem às portas utilizadas.
 
-**Prompt para Galileo AI**
+## Testes do backend
 
-> Crie uma interface web desktop e responsiva para um gerenciador de tarefas chamado TaskFlow. O público é formado por estudantes e equipes pequenas. Utilize um visual moderno, limpo e profissional, com fundo cinza muito claro, cartões brancos, detalhes em roxo/índigo, cantos arredondados e tipografia sem serifa. A tela deve conter um cabeçalho com marca e avatar, uma barra lateral com filtros Todas as tarefas, Em andamento e Concluídas, uma área principal com saudação, data, cartões de resumo (total, em andamento e concluídas), barra de progresso geral e uma grade de cartões de tarefas. Cada cartão deve exibir categoria, título, descrição, responsável, data e status. Priorize hierarquia visual, legibilidade, espaçamento consistente e adaptação para dispositivos móveis.
+Com os serviços Docker em execução, rode os testes de integração do backend:
 
-**Prompt para v0 da Vercel**
+```bash
+docker compose exec backend npm test
+```
 
-> Desenvolva uma página React funcional chamada TaskFlow usando JavaScript e CSS responsivo, dividida em componentes independentes: ActivityHeader, ActivitySidebar e TaskCard. A página principal deve manter seis tarefas de exemplo em um estado useState, cada uma com id, title, description, category, owner, initials, date e status. Renderize os cartões com tasks.map e key={task.id}. Implemente filtros para todas, pendentes e concluídas, campo de busca por título/descrição/responsável, indicadores de quantidade e barra de progresso. Adicione um botão em cada cartão para alternar entre pendente e concluída, atualizando o estado sem recarregar a página. Use componentes reutilizáveis, HTML semântico, acessibilidade básica e layout responsivo. Não conecte a API nesta demonstração: utilize somente dados simulados locais.
+Os testes exercitam fluxos da API, incluindo autenticação, perfil, dashboards e operações de tarefas. Para validar alterações, execute os testes novamente no ambiente atualizado e confira o resultado completo.
 
-### Captura de tela
+## Atividade prática de componentização
 
-Após executar a aplicação, adicione uma captura real da página em `docs/screenshots/atividade-frontend.png` e inclua-a abaixo:
+O repositório também contém uma página demonstrativa de componentização front-end, acessível pela rota:
 
-`![Interface TaskFlow](docs/screenshots/atividade-frontend.png)`
+`/atividade-frontend`
 
-> Observação: a captura deve ser gerada após executar e conferir a interface localmente. Os prompts acima estão documentados como referências preparadas; substitua-os caso a dupla utilize versões diferentes nas ferramentas.
+Ela utiliza componentes React reutilizáveis e dados simulados locais para demonstrar renderização de listas, busca, filtros e atualização de estado. Essa página é uma atividade independente do fluxo principal autenticado do gerenciador.
+
+## Segurança e contribuição
+
+- Nunca versione `backend/.env`, tokens, senhas ou credenciais.
+- Utilize `backend/.env.example` apenas como modelo, sem segredos reais.
+- Antes de integrar alterações à branch principal, execute os testes e valide o build do frontend.
+- Prefira branches de funcionalidade e Pull Requests para revisar mudanças.
+
+## Autor
+
+Desenvolvido como projeto acadêmico utilizando a stack MERN.
